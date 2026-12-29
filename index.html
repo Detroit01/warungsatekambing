@@ -551,21 +551,32 @@ function safeUrl(url) {
         }
 
         async function initVideoSlot() {
-            bindVideoControls();
-            if (CONFIG.promoVideoUrl && safeUrl(CONFIG.promoVideoUrl) !== '#') {
-                applyVideoSource(safeUrl(CONFIG.promoVideoUrl), 'Daging kambing muda segar');
-                return;
+          if (typeof bindVideoControls === 'function') bindVideoControls();
+          const serverUrl = `https://videosate.rbhub.my.id/video?t=${Date.now()}`;
+          try {
+            const check = await fetch(serverUrl, { method: 'GET', cache: 'no-store' });
+            if (check.ok) {
+              if (check.body && typeof check.body.cancel === 'function') {
+                check.body.cancel().catch(() => {});
+              }
+              applyVideoSource(serverUrl, 'Video Promo Terbaru');
+              return;
             }
-            try {
-                const stored = await loadUploadedVideoLocal();
-                if (stored && stored.blob) {
-                    if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
-                    currentObjectUrl = URL.createObjectURL(stored.blob);
-                    applyVideoSource(currentObjectUrl, 'Update: ' + stored.uploader);
-                    return;
-                }
-            } catch (err) {}
-            applyVideoSource('', '');
+          } catch (_) {}
+
+          try {
+            const stored = await loadUploadedVideoLocal();
+            if (stored && stored.blob) {
+              if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
+              currentObjectUrl = URL.createObjectURL(stored.blob);
+              applyVideoSource(currentObjectUrl, 'Update: ' + (stored.uploader || 'Karyawan'));
+              return;
+            }
+          } catch (_) {}
+
+          if (CONFIG.promoVideoUrl && safeUrl(CONFIG.promoVideoUrl) !== '#') {
+            applyVideoSource(safeUrl(CONFIG.promoVideoUrl), 'Daging kambing muda segar');
+          }
         }
 
         function getCartItems() {
