@@ -261,11 +261,11 @@
                     </div>
 
                     <div>
-                        <label for="staff-video-file" class="block text-xs font-semibold text-sateText mb-1">Pilih Video Baru (.mp4 / .webm, maks 25MB)</label>
+                        <label for="staff-video-file" class="block text-xs font-semibold text-sateText mb-1">Pilih Video Baru (.mp4 / .webm / .mov, maks 50MB)</label>
                         <input
                             type="file"
                             id="staff-video-file"
-                            accept="video/mp4,video/webm"
+                            accept="video/mp4,video/webm,video/quicktime,.mov"
                             class="w-full text-xs text-sateMuted file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-sateYellow file:text-neutral-950 hover:file:bg-sateYellowDark border border-sateBorder rounded-lg p-1.5"
                         >
                     </div>
@@ -972,7 +972,8 @@ function safeUrl(url) {
                 errEl.classList.remove('hidden');
                 return;
             }
-            if (!['video/mp4', 'video/webm'].includes(file.type)) {
+            const ext = (file.name.split('.').pop() || '').toLowerCase();
+      if (!['video/mp4', 'video/webm', 'video/quicktime'].includes(file.type) && !['mp4', 'webm', 'mov'].includes(ext)) {
                 errEl.textContent = 'Format file tidak didukung. Gunakan .mp4 atau .webm.';
                 errEl.classList.remove('hidden');
                 return;
