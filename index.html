@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sate Kambing Muda</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Arial', 'sans-serif'],
+                    },
+                    colors: {
+                        sateRed: '#B71C1C',
+                        sateRedDark: '#8E1515',
+                        sateYellow: '#FBC02D',
+                        sateYellowDark: '#E5AA17',
+                        sateBg: '#FAF8F5',
+                        sateBorder: '#E5E0D8',
+                        sateText: '#212121',
+                        sateMuted: '#666666',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .protected-media {
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-user-drag: none;
+            -webkit-touch-callout: none;
+        }
+    </style>
+</head>
+<body class="bg-sateBg text-sateText font-sans antialiased pb-24">
+
+    <!-- Header -->
+    <header class="bg-sateRed text-white border-b-4 border-sateYellow sticky top-0 z-40">
+        <div class="max-w-[720px] mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+                <h1 id="header-warung-name" class="text-lg sm:text-xl font-extrabold leading-tight truncate">
+                    Sate Kambing Muda
+                </h1>
+                <p id="header-subtitle" class="text-xs text-red-100 truncate mt-0.5">
+                    Sate & Sop Kambing Muda — Daging Segar
+                </p>
+            </div>
+            <div class="flex flex-col items-end shrink-0 gap-1.5">
+                <span id="header-hours-badge" class="inline-block bg-sateYellow text-neutral-950 text-[11px] font-bold px-2.5 py-0.5 rounded whitespace-nowrap">
+                    Buka 24 Jam
+                </span>
+                <button type="button" id="header-cart-btn" class="inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-sateYellow transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                    <span>Keranjang</span>
+                    <span id="header-cart-badge" class="bg-white text-sateRed font-bold text-[11px] px-1.5 py-0.2 rounded min-w-[18px] text-center">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="max-w-[720px] mx-auto px-4 pt-4 pb-8 space-y-5">
+
+        <!-- Slot Video Pendek (Auto Portrait / Landscape) -->
+        <section aria-label="Video Suasana Warung" class="bg-white border border-sateBorder rounded-lg overflow-hidden">
+            <div class="bg-neutral-900 w-full flex justify-center">
+                <div id="video-shield-wrapper" class="relative w-full aspect-[16/9] max-h-[260px] bg-neutral-900 overflow-hidden protected-media transition-all duration-200">
+                    <video
+                        id="promo-video"
+                        class="w-full h-full object-cover hidden protected-media pointer-events-none"
+                        muted
+                        loop
+                        playsinline
+                        controlsList="nodownload noplaybackrate"
+                        disablePictureInPicture
+                        oncontextmenu="return false;"
+                        poster="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=960&q=80"
+                    ></video>
+
+                    <img
+                        id="promo-poster"
+                        src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=960&q=80"
+                        alt="Suasana bakar sate di warung"
+                        draggable="false"
+                        oncontextmenu="return false;"
+                        onerror="this.onerror=null;this.src='https://placehold.co/960x540/212121/FBC02D?text=Suasana+Bakar+Sate';"
+                        class="w-full h-full object-cover opacity-85 protected-media pointer-events-none"
+                    >
+
+                    <div class="absolute top-2.5 left-2.5 pointer-events-none select-none z-10 bg-black/40 text-white/75 text-[10px] font-bold tracking-wider px-2 py-0.5 rounded uppercase">
+                        <span id="video-watermark-text">Sate Kambing Muda</span>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="video-play-toggle"
+                        aria-label="Putar atau jeda video"
+                        class="absolute inset-0 z-20 flex flex-col items-center justify-center bg-black/25 hover:bg-black/35 transition-colors text-white"
+                        oncontextmenu="return false;"
+                    >
+                        <span id="video-play-icon" class="w-12 h-12 rounded-full bg-sateYellow text-neutral-950 flex items-center justify-center border-2 border-white">
+                            <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                        </span>
+                        <span id="video-overlay-msg" class="mt-2 bg-black/70 text-white text-xs font-medium px-2.5 py-1 rounded">
+                            Putar video suasana bakar sate
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        id="video-mute-toggle"
+                        aria-label="Bisu atau aktifkan suara video"
+                        class="hidden z-30 absolute bottom-2.5 right-2.5 bg-black/70 hover:bg-black text-white text-xs font-semibold px-2.5 py-1.5 rounded flex items-center gap-1"
+                    >
+                        <span id="video-mute-label">Suara: Mati</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="px-3.5 py-2 bg-white border-t border-sateBorder flex items-center justify-between gap-2 text-xs">
+                <span class="font-semibold text-sateText">Suasana Bakar Sate di Warung</span>
+                <span id="video-caption-meta" class="text-sateMuted">Daging kambing muda segar</span>
+            </div>
+        </section>
+
+        <!-- Daftar Menu -->
+        <div class="flex items-center justify-between pt-1">
+            <h2 class="text-base sm:text-lg font-extrabold text-sateText">Daftar Menu</h2>
+            <span class="text-xs text-sateMuted">Klik kategori untuk membuka</span>
+        </div>
+
+        <div id="accordion-container" class="space-y-3"></div>
+
+        <!-- Footer -->
+        <footer class="pt-6 pb-2 text-center text-xs text-sateMuted border-t border-sateBorder">
+            <p id="footer-warung-name" class="font-bold text-sateText">Sate Kambing Muda</p>
+            <p id="footer-hours" class="font-semibold text-sateRed mt-0.5">Buka 24 Jam</p>
+            <p id="footer-address" class="mt-0.5">Jl. Raya Kalimalang No. 88, Duren Sawit, Jakarta Timur</p>
+            <p class="mt-1">&copy; <span id="footer-year"></span> <span id="footer-copy-name">Sate Kambing Muda</span></p>
+            <div class="mt-3">
+                <button type="button" id="open-staff-modal-btn" class="text-[11px] text-neutral-400 hover:text-sateRed underline transition-colors">
+                    Akses Karyawan
+                </button>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Sticky Bottom Cart Bar -->
+    <div id="sticky-cart-bar" class="fixed bottom-0 inset-x-0 z-40 bg-white border-t-2 border-sateRed hidden">
+        <div class="max-w-[720px] mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+                <div class="text-xs text-sateMuted"><span id="bar-total-qty">0</span> item dipilih</div>
+                <div id="bar-total-price" class="text-base sm:text-lg font-extrabold text-sateRed leading-tight">Rp 0</div>
+            </div>
+            <button type="button" id="bar-checkout-btn" class="bg-sateRed hover:bg-sateRedDark text-white font-bold text-sm px-5 py-2.5 rounded-lg transition-colors shrink-0">
+                Pesan Sekarang
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal Checkout -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 bg-black/60 hidden items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+        <div class="bg-white w-full sm:max-w-md max-h-[92vh] sm:rounded-lg overflow-hidden flex flex-col border-t-4 border-sateYellow">
+            <div class="bg-sateRed text-white px-4 py-3 flex items-center justify-between shrink-0">
+                <h3 id="modal-heading" class="font-bold text-sm sm:text-base">Ringkasan Pesanan</h3>
+                <button type="button" id="modal-close-btn" class="text-white hover:bg-sateRedDark px-2.5 py-1 rounded text-xs font-semibold">
+                    Tutup
+                </button>
+            </div>
+
+            <div class="p-4 overflow-y-auto space-y-4">
+                <div>
+                    <div id="modal-items-list" class="divide-y divide-sateBorder border border-sateBorder rounded-lg overflow-hidden"></div>
+                    <div id="modal-empty-state" class="hidden text-center py-5 text-xs text-sateMuted border border-dashed border-sateBorder rounded-lg">
+                        Belum ada menu yang dipilih.
+                    </div>
+                    <div class="mt-2.5 flex items-center justify-between bg-sateBg border border-sateBorder rounded-lg px-3.5 py-2.5">
+                        <span class="font-semibold text-xs sm:text-sm text-sateText">Total Estimasi</span>
+                        <span id="modal-total-price" class="font-extrabold text-sm sm:text-base text-sateRed">Rp 0</span>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <div>
+                        <label for="customer-name" class="block text-xs font-semibold text-sateText mb-1">Nama Pemesan (Opsional)</label>
+                        <input type="text" id="customer-name" maxlength="60" placeholder="Contoh: Mas Budi" class="w-full px-3 py-2 text-sm border border-sateBorder rounded-lg focus:outline-none focus:border-sateRed">
+                    </div>
+                    <div>
+                        <label for="customer-note" class="block text-xs font-semibold text-sateText mb-1">Catatan / Level Pedas (Opsional)</label>
+                        <textarea id="customer-note" rows="2" maxlength="200" placeholder="Contoh: sambal kecap dipisah, tidak terlalu pedas" class="w-full px-3 py-2 text-sm border border-sateBorder rounded-lg focus:outline-none focus:border-sateRed"></textarea>
+                    </div>
+                </div>
+
+                <div class="space-y-2 pt-1">
+                    <a id="btn-order-gofood" href="#" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center bg-sateYellow hover:bg-sateYellowDark text-neutral-950 font-bold text-sm py-2.5 px-4 rounded-lg transition-colors">
+                        Pesan via GoFood
+                    </a>
+                    <button type="button" id="btn-order-wa" class="w-full flex items-center justify-center bg-sateRed hover:bg-sateRedDark text-white font-bold text-sm py-2.5 px-4 rounded-lg transition-colors">
+                        Pesan via WhatsApp
+                    </button>
+                    <button type="button" id="btn-copy-summary" class="w-full flex items-center justify-center bg-sateBg hover:bg-neutral-200 text-sateText font-semibold text-xs py-2.5 px-4 rounded-lg border border-sateBorder transition-colors">
+                        Salin Ringkasan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Panel Upload Video Khusus Karyawan -->
+    <div id="staff-modal" class="fixed inset-0 z-50 bg-black/60 hidden items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="staff-modal-title">
+        <div class="bg-white w-full sm:max-w-md sm:rounded-lg overflow-hidden flex flex-col border-t-4 border-sateYellow">
+            <div class="bg-neutral-900 text-white px-4 py-3 flex items-center justify-between shrink-0">
+                <h3 id="staff-modal-title" class="font-bold text-sm sm:text-base">Panel Video Karyawan</h3>
+                <button type="button" id="staff-modal-close-btn" class="text-white hover:bg-neutral-700 px-2.5 py-1 rounded text-xs font-semibold">
+                    Tutup
+                </button>
+            </div>
+
+            <div class="p-4 space-y-4">
+                <div id="staff-login-view" class="space-y-3">
+                    <p class="text-xs text-sateMuted leading-relaxed">
+                        Masukkan Kode PIN khusus karyawan untuk mengganti atau mengunggah video suasana warung.
+                    </p>
+                    <div>
+                        <label for="staff-pin-input" class="block text-xs font-semibold text-sateText mb-1">Kode PIN Karyawan</label>
+                        <input
+                            type="password"
+                            id="staff-pin-input"
+                            inputmode="numeric"
+                            maxlength="12"
+                            autocomplete="off"
+                            placeholder="Masukkan PIN"
+                            class="w-full px-3 py-2 text-sm border border-sateBorder rounded-lg focus:outline-none focus:border-sateRed tracking-widest"
+                        >
+                    </div>
+                    <p id="staff-login-error" class="text-xs text-sateRed font-medium hidden"></p>
+                    <button type="button" id="staff-login-btn" class="w-full bg-sateRed hover:bg-sateRedDark text-white font-bold text-sm py-2.5 rounded-lg transition-colors">
+                        Masuk
+                    </button>
+                </div>
+
+                <div id="staff-upload-view" class="space-y-3 hidden">
+                    <div class="flex items-center justify-between bg-green-50 border border-green-200 text-green-800 px-3 py-2 rounded-lg text-xs font-semibold">
+                        <span>Akses karyawan aktif</span>
+                        <button type="button" id="staff-logout-btn" class="underline hover:text-green-950">Keluar</button>
+                    </div>
+
+                    <div>
+                        <label for="staff-uploader-name" class="block text-xs font-semibold text-sateText mb-1">Nama Karyawan (Shift)</label>
+                        <input type="text" id="staff-uploader-name" maxlength="40" placeholder="Contoh: Raka - Shift Malam" class="w-full px-3 py-2 text-sm border border-sateBorder rounded-lg focus:outline-none focus:border-sateRed">
+                    </div>
+
+                    <div>
+                        <label for="staff-video-file" class="block text-xs font-semibold text-sateText mb-1">Pilih Video Baru (.mp4 / .webm, maks 25MB)</label>
+                        <input
+                            type="file"
+                            id="staff-video-file"
+                            accept="video/mp4,video/webm"
+                            class="w-full text-xs text-sateMuted file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-sateYellow file:text-neutral-950 hover:file:bg-sateYellowDark border border-sateBorder rounded-lg p-1.5"
+                        >
+                    </div>
+
+                    <p id="staff-upload-error" class="text-xs text-sateRed font-medium hidden"></p>
+
+                    <div class="flex flex-col gap-2 pt-1">
+                        <button type="button" id="staff-save-video-btn" class="w-full bg-sateRed hover:bg-sateRedDark text-white font-bold text-sm py-2.5 rounded-lg transition-colors">
+                            Simpan & Tampilkan Video
+                        </button>
+                        <button type="button" id="staff-reset-video-btn" class="w-full bg-sateBg hover:bg-neutral-200 text-sateText font-semibold text-xs py-2 rounded-lg border border-sateBorder transition-colors">
+                            Hapus Video & Kembali ke Foto Poster
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifikasi -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[60] bg-neutral-900 text-white text-xs sm:text-sm font-medium px-4 py-2 rounded-lg hidden pointer-events-none"></div>
+
+    <script>
+        const CONFIG = {
+            warungName: 'Sate Kambing Muda Dan Sop Kambing Rawamangun',
+            subtitle: 'Sate & Sop Kambing Muda Rawamangun',
+            operatingHours: 'Buka 24 Jam',
+            address: 'Jl. Jenderal Ahmad Yani No.21 19 10, RT.19/RW.10, Rawamangun, Kec. Matraman, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta, Jakarta, Indonesia 13120',
+            whatsappNumber: '6285967015252',    // Ganti dengan nomor WA warung lengkap
+            gofoodUrl: 'https://gofood.link/a/LHjedFA', // Ganti dengan tautan GoFood warung
+            promoVideoUrl: '',                  // Isi URL video dari server (misal: https://api-sate.domainlu.id/video/current)
+            serverUploadUrl: '',                // Opsional: isi endpoint POST server lu (misal: https://api-sate.domainlu.id/upload)
+            staffPin: '87654321',                   // PIN untuk mode lokal / fallback
+            maxVideoSizeMB: 25
+        };
+
+        const MENU_CATEGORIES = [
+            {
+                id: 'cat-sate-sop',
+                title: 'Sate & Sop Kambing Muda',
+                defaultOpen: true,
+                items: [
+                    {
+                        id: 'sate-kambing-kecap',
+                        name: 'Sate Kambing Bumbu Kecap',
+                        desc: 'Harga per tusuk. Daging kambing muda segar, dibakar arang.',
+                        price: 6500,
+                        unit: '/ tusuk',
+                        image: './media/sate_kambing.jpg'
+                    },
+                    {
+                        id: 'sop-kambing-special',
+                        name: 'Sop Kambing Special',
+                        desc: 'Harga per porsi. Kuah kaldu rempah gurih dengan daging empuk.',
+                        price: 65000,
+                        unit: '/ porsi',
+                        image: './media/sop_kambing.jpg'
+                    }
+                ]
+            },
+            {
+                id: 'cat-nasi',
+                title: 'Nasi',
+                defaultOpen: true,
+                items: [
+                    {
+                        id: 'nasi-mandhi-polos',
+                        name: 'Nasi Mandhi Polos',
+                        desc: 'Harga per porsi. Nasi berbumbu rempah khas Timur Tengah.',
+                        price: 30000,
+                        unit: '/ porsi',
+                        image: './media/nasi_mandhi.jpg'
+                    },
+                    {
+                        id: 'nasi-putih',
+                        name: 'Nasi Putih',
+                        desc: 'Harga per porsi. Nasi putih hangat pulen.',
+                        price: 10000,
+                        unit: '/ porsi',
+                        image: './media/nasi_putih.jpg'
+                    }
+                ]
+            }
+        ];
+
+        const ALL_ITEMS = MENU_CATEGORIES.flatMap(cat => cat.items);
+        const cart = {};
+        const openCategories = {};
+        let toastTimer = null;
+        let currentObjectUrl = null;
+        let staffAuthenticated = false;
+
+        document.addEventListener('contextmenu', (e) => {
+            if (e.target.tagName === 'IMG' || e.target.tagName === 'VIDEO' || e.target.closest('#video-shield-wrapper')) {
+                e.preventDefault();
+            }
+        });
+        document.addEventListener('dragstart', (e) => {
+            if (e.target.tagName === 'IMG' || e.target.tagName === 'VIDEO') {
+                e.preventDefault();
+            }
+        });
+
+        function sanitizeText(str) {
+            if (typeof str !== 'string') return '';
+            return str
+                .replace(/[<>"'`&]/g, '')
+                .replace(/[\u0000-\u001F\u007F]/g, '')
+                .trim();
+        }
+
+function safeUrl(url) {
+    if (!url) return '#';
+    try {
+        // Tambahkan window.location.href supaya path relatif seperti ./media/... bisa terbaca
+        const parsed = new URL(url, window.location.href);
+        if (parsed.protocol === 'https:' || parsed.protocol === 'http:' || parsed.protocol === 'blob:') {
+            return parsed.href;
+        }
+    } catch (e) {
+        return '#';
+    }
+    return '#';
+}
+
+        function formatRupiah(amount) {
+            return 'Rp ' + Number(amount).toLocaleString('id-ID');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = sanitizeText(message);
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2600);
+        }
+
+        // IndexedDB Fallback
+        const VIDEO_DB_NAME = 'sate_warung_media_db';
+        const VIDEO_STORE = 'promo_video';
+
+        function openVideoDB() {
+            return new Promise((resolve, reject) => {
+                const req = indexedDB.open(VIDEO_DB_NAME, 1);
+                req.onupgradeneeded = () => {
+                    const db = req.result;
+                    if (!db.objectStoreNames.contains(VIDEO_STORE)) {
+                        db.createObjectStore(VIDEO_STORE);
+                    }
+                };
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function saveUploadedVideoLocal(fileBlob, uploaderName) {
+            const db = await openVideoDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(VIDEO_STORE, 'readwrite');
+                tx.objectStore(VIDEO_STORE).put({
+                    blob: fileBlob,
+                    uploader: sanitizeText(uploaderName) || 'Karyawan',
+                    updatedAt: new Date().toLocaleString('id-ID')
+                }, 'current');
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        async function loadUploadedVideoLocal() {
+            const db = await openVideoDB();
+            return new Promise((resolve) => {
+                const tx = db.transaction(VIDEO_STORE, 'readonly');
+                const req = tx.objectStore(VIDEO_STORE).get('current');
+                req.onsuccess = () => resolve(req.result || null);
+                req.onerror = () => resolve(null);
+            });
+        }
+
+        async function clearUploadedVideoLocal() {
+            const db = await openVideoDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(VIDEO_STORE, 'readwrite');
+                tx.objectStore(VIDEO_STORE).delete('current');
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        function setVideoContainerOrientation(isPortrait) {
+            const wrapper = document.getElementById('video-shield-wrapper');
+            const videoEl = document.getElementById('promo-video');
+            if (!wrapper || !videoEl) return;
+
+            if (isPortrait) {
+                wrapper.classList.remove('aspect-[16/9]', 'max-h-[260px]');
+                wrapper.classList.add('aspect-[9/16]', 'max-w-[280px]', 'max-h-[460px]', 'mx-auto');
+                videoEl.classList.remove('object-cover');
+                videoEl.classList.add('object-contain');
+            } else {
+                wrapper.classList.remove('aspect-[9/16]', 'max-w-[280px]', 'max-h-[460px]', 'mx-auto');
+                wrapper.classList.add('aspect-[16/9]', 'max-h-[260px]');
+                videoEl.classList.remove('object-contain');
+                videoEl.classList.add('object-cover');
+            }
+        }
+
+        let videoHandlersBound = false;
+        function bindVideoControls() {
+            if (videoHandlersBound) return;
+            videoHandlersBound = true;
+
+            const videoEl = document.getElementById('promo-video');
+            const playToggle = document.getElementById('video-play-toggle');
+            const playIcon = document.getElementById('video-play-icon');
+            const overlayMsg = document.getElementById('video-overlay-msg');
+            const muteToggle = document.getElementById('video-mute-toggle');
+            const muteLabel = document.getElementById('video-mute-label');
+
+            videoEl.addEventListener('loadedmetadata', () => {
+                const isPortrait = videoEl.videoHeight > videoEl.videoWidth;
+                setVideoContainerOrientation(isPortrait);
+            });
+
+            playToggle.addEventListener('click', () => {
+                if (videoEl.classList.contains('hidden')) {
+                    showToast('Belum ada video. Unggah via menu Akses Karyawan di bawah.');
+                    return;
+                }
+                if (videoEl.paused) {
+                    videoEl.play().then(() => {
+                        playIcon.classList.add('opacity-0');
+                        overlayMsg.classList.add('opacity-0');
+                    }).catch(() => {
+                        showToast('Video belum dapat diputar.');
+                    });
+                } else {
+                    videoEl.pause();
+                    playIcon.classList.remove('opacity-0');
+                    overlayMsg.classList.remove('opacity-0');
+                    overlayMsg.textContent = 'Ketuk untuk melanjutkan';
+                }
+            });
+
+            muteToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                videoEl.muted = !videoEl.muted;
+                muteLabel.textContent = videoEl.muted ? 'Suara: Mati' : 'Suara: Nyala';
+            });
+        }
+
+        function applyVideoSource(src, metaText) {
+            const videoEl = document.getElementById('promo-video');
+            const posterEl = document.getElementById('promo-poster');
+            const playIcon = document.getElementById('video-play-icon');
+            const overlayMsg = document.getElementById('video-overlay-msg');
+            const muteToggle = document.getElementById('video-mute-toggle');
+            const captionMeta = document.getElementById('video-caption-meta');
+
+            if (src && safeUrl(src) !== '#') {
+                videoEl.src = src;
+                videoEl.classList.remove('hidden');
+                posterEl.classList.add('hidden');
+                muteToggle.classList.remove('hidden');
+                playIcon.classList.remove('opacity-0');
+                overlayMsg.classList.remove('opacity-0');
+                overlayMsg.textContent = 'Putar video suasana bakar sate';
+                captionMeta.textContent = metaText || 'Daging kambing muda segar';
+            } else {
+                videoEl.pause();
+                videoEl.removeAttribute('src');
+                videoEl.classList.add('hidden');
+                posterEl.classList.remove('hidden');
+                muteToggle.classList.add('hidden');
+                playIcon.classList.remove('opacity-0');
+                overlayMsg.classList.remove('opacity-0');
+                overlayMsg.textContent = 'Putar video suasana bakar sate';
+                captionMeta.textContent = 'Daging kambing muda segar';
+                setVideoContainerOrientation(false);
+            }
+        }
+
+        async function initVideoSlot() {
+            bindVideoControls();
+            if (CONFIG.promoVideoUrl && safeUrl(CONFIG.promoVideoUrl) !== '#') {
+                applyVideoSource(safeUrl(CONFIG.promoVideoUrl), 'Daging kambing muda segar');
+                return;
+            }
+            try {
+                const stored = await loadUploadedVideoLocal();
+                if (stored && stored.blob) {
+                    if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
+                    currentObjectUrl = URL.createObjectURL(stored.blob);
+                    applyVideoSource(currentObjectUrl, 'Update: ' + stored.uploader);
+                    return;
+                }
+            } catch (err) {}
+            applyVideoSource('', '');
+        }
+
+        function getCartItems() {
+            return ALL_ITEMS
+                .filter(item => (cart[item.id] || 0) > 0)
+                .map(item => ({ ...item, qty: cart[item.id] }));
+        }
+
+        function getCartTotals() {
+            const items = getCartItems();
+            return {
+                totalQty: items.reduce((sum, item) => sum + item.qty, 0),
+                totalPrice: items.reduce((sum, item) => sum + (item.price * item.qty), 0)
+            };
+        }
+
+        function updateQuantity(itemId, delta) {
+            const next = (cart[itemId] || 0) + delta;
+            if (next <= 0) {
+                delete cart[itemId];
+            } else if (next <= 99) {
+                cart[itemId] = next;
+            }
+            updateItemActionUI(itemId);
+            syncCartTotalsUI();
+        }
+
+        function toggleCategory(catId) {
+            openCategories[catId] = !openCategories[catId];
+            const panel = document.getElementById('panel-' + catId);
+            const chevron = document.getElementById('chevron-' + catId);
+            const headerBtn = document.getElementById('header-' + catId);
+
+            if (openCategories[catId]) {
+                panel.classList.remove('hidden');
+                chevron.classList.add('rotate-180');
+                headerBtn.setAttribute('aria-expanded', 'true');
+            } else {
+                panel.classList.add('hidden');
+                chevron.classList.remove('rotate-180');
+                headerBtn.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        function buildActionElement(item) {
+            const qty = cart[item.id] || 0;
+            const wrap = document.createElement('div');
+            wrap.id = 'action-' + item.id;
+            wrap.className = 'shrink-0';
+
+            if (qty === 0) {
+                const addBtn = document.createElement('button');
+                addBtn.type = 'button';
+                addBtn.className = 'bg-sateYellow hover:bg-sateYellowDark text-neutral-950 font-bold text-xs px-3 py-2 rounded-lg border border-sateRed/20 whitespace-nowrap transition-colors';
+                addBtn.textContent = '+ Tambah';
+                addBtn.addEventListener('click', () => updateQuantity(item.id, 1));
+                wrap.appendChild(addBtn);
+            } else {
+                const stepper = document.createElement('div');
+                stepper.className = 'inline-flex items-center border border-sateRed rounded-lg overflow-hidden bg-white';
+
+                const btnMinus = document.createElement('button');
+                btnMinus.type = 'button';
+                btnMinus.className = 'w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center text-sateRed hover:bg-red-50 font-bold text-sm';
+                btnMinus.textContent = '−';
+                btnMinus.setAttribute('aria-label', 'Kurangi ' + item.name);
+                btnMinus.addEventListener('click', () => updateQuantity(item.id, -1));
+
+                const qtyNum = document.createElement('span');
+                qtyNum.className = 'w-6 sm:w-7 text-center text-xs sm:text-sm font-bold text-sateText';
+                qtyNum.textContent = String(qty);
+
+                const btnPlus = document.createElement('button');
+                btnPlus.type = 'button';
+                btnPlus.className = 'w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center bg-sateRed hover:bg-sateRedDark text-white font-bold text-sm';
+                btnPlus.textContent = '+';
+                btnPlus.setAttribute('aria-label', 'Tambah ' + item.name);
+                btnPlus.addEventListener('click', () => updateQuantity(item.id, 1));
+
+                stepper.appendChild(btnMinus);
+                stepper.appendChild(qtyNum);
+                stepper.appendChild(btnPlus);
+                wrap.appendChild(stepper);
+            }
+
+            return wrap;
+        }
+
+        function updateItemActionUI(itemId) {
+            const existing = document.getElementById('action-' + itemId);
+            const item = ALL_ITEMS.find(i => i.id === itemId);
+            if (existing && item) {
+                existing.replaceWith(buildActionElement(item));
+            }
+        }
+
+        function renderAccordions() {
+            const container = document.getElementById('accordion-container');
+            container.innerHTML = '';
+
+            MENU_CATEGORIES.forEach(cat => {
+                openCategories[cat.id] = Boolean(cat.defaultOpen);
+
+                const section = document.createElement('section');
+                section.className = 'bg-white border border-sateBorder rounded-lg overflow-hidden';
+
+                const headerBtn = document.createElement('button');
+                headerBtn.type = 'button';
+                headerBtn.id = 'header-' + cat.id;
+                headerBtn.setAttribute('aria-expanded', String(openCategories[cat.id]));
+                headerBtn.setAttribute('aria-controls', 'panel-' + cat.id);
+                headerBtn.className = 'w-full px-4 py-3 flex items-center justify-between gap-3 bg-white hover:bg-sateBg transition-colors text-left';
+                headerBtn.addEventListener('click', () => toggleCategory(cat.id));
+
+                const leftHead = document.createElement('div');
+                leftHead.className = 'flex items-center gap-2.5 min-w-0';
+
+                const titleEl = document.createElement('span');
+                titleEl.className = 'font-bold text-sm sm:text-base text-sateText truncate';
+                titleEl.textContent = cat.title;
+
+                const countBadge = document.createElement('span');
+                countBadge.className = 'text-[11px] font-bold bg-sateYellow/40 text-sateText px-2 py-0.5 rounded shrink-0';
+                countBadge.textContent = cat.items.length + ' menu';
+
+                leftHead.appendChild(titleEl);
+                leftHead.appendChild(countBadge);
+
+                const chevron = document.createElement('span');
+                chevron.id = 'chevron-' + cat.id;
+                chevron.className = 'text-sateRed transition-transform duration-200 shrink-0' + (openCategories[cat.id] ? ' rotate-180' : '');
+                chevron.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>';
+
+                headerBtn.appendChild(leftHead);
+                headerBtn.appendChild(chevron);
+
+                const panel = document.createElement('div');
+                panel.id = 'panel-' + cat.id;
+                panel.className = 'border-t border-sateBorder divide-y divide-sateBorder' + (openCategories[cat.id] ? '' : ' hidden');
+
+                cat.items.forEach(item => {
+                    const row = document.createElement('article');
+                    row.className = 'p-3 sm:p-3.5 flex items-center gap-3 bg-white';
+
+                    const img = document.createElement('img');
+                    img.src = safeUrl(item.image);
+                    img.alt = item.name;
+                    img.loading = 'lazy';
+                    img.draggable = false;
+                    img.className = 'w-[72px] h-[72px] sm:w-[80px] sm:h-[80px] rounded-lg object-cover shrink-0 bg-neutral-100 border border-sateBorder protected-media';
+                    img.onerror = function () {
+                        this.onerror = null;
+                        this.src = 'https://placehold.co/160x160/FAF8F5/B71C1C?text=Menu';
+                    };
+
+                    const info = document.createElement('div');
+                    info.className = 'flex-1 min-w-0';
+
+                    const nameEl = document.createElement('h3');
+                    nameEl.className = 'font-bold text-sm text-sateText leading-snug';
+                    nameEl.textContent = item.name;
+
+                    const descEl = document.createElement('p');
+                    descEl.className = 'text-xs text-sateMuted mt-0.5 line-clamp-1';
+                    descEl.textContent = item.desc;
+
+                    const priceEl = document.createElement('div');
+                    priceEl.className = 'font-extrabold text-sm text-sateRed mt-1';
+                    priceEl.textContent = formatRupiah(item.price) + (item.unit ? ' ' + item.unit : '');
+
+                    info.appendChild(nameEl);
+                    info.appendChild(descEl);
+                    info.appendChild(priceEl);
+
+                    row.appendChild(img);
+                    row.appendChild(info);
+                    row.appendChild(buildActionElement(item));
+                    panel.appendChild(row);
+                });
+
+                section.appendChild(headerBtn);
+                section.appendChild(panel);
+                container.appendChild(section);
+            });
+        }
+
+        function syncCartTotalsUI() {
+            const { totalQty, totalPrice } = getCartTotals();
+            document.getElementById('header-cart-badge').textContent = String(totalQty);
+
+            const bar = document.getElementById('sticky-cart-bar');
+            if (totalQty > 0) {
+                bar.classList.remove('hidden');
+                document.getElementById('bar-total-qty').textContent = String(totalQty);
+                document.getElementById('bar-total-price').textContent = formatRupiah(totalPrice);
+            } else {
+                bar.classList.add('hidden');
+            }
+
+            if (!document.getElementById('checkout-modal').classList.contains('hidden')) {
+                renderModalItems();
+            }
+        }
+
+        function renderModalItems() {
+            const list = document.getElementById('modal-items-list');
+            const emptyState = document.getElementById('modal-empty-state');
+            const items = getCartItems();
+            list.innerHTML = '';
+
+            if (items.length === 0) {
+                list.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                document.getElementById('modal-total-price').textContent = 'Rp 0';
+                return;
+            }
+
+            list.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            let total = 0;
+            items.forEach(item => {
+                const sub = item.price * item.qty;
+                total += sub;
+
+                const row = document.createElement('div');
+                row.className = 'px-3 py-2.5 flex items-center justify-between gap-2 bg-white text-xs sm:text-sm';
+
+                const left = document.createElement('div');
+                left.className = 'min-w-0';
+                const nameEl = document.createElement('div');
+                nameEl.className = 'font-semibold text-sateText truncate';
+                nameEl.textContent = item.name;
+                const metaEl = document.createElement('div');
+                metaEl.className = 'text-xs text-sateMuted';
+                metaEl.textContent = item.qty + ' × ' + formatRupiah(item.price);
+                left.appendChild(nameEl);
+                left.appendChild(metaEl);
+
+                const right = document.createElement('div');
+                right.className = 'font-bold text-sateText shrink-0';
+                right.textContent = formatRupiah(sub);
+
+                row.appendChild(left);
+                row.appendChild(right);
+                list.appendChild(row);
+            });
+
+            document.getElementById('modal-total-price').textContent = formatRupiah(total);
+        }
+
+        function buildSummaryText() {
+            const items = getCartItems();
+            const { totalPrice } = getCartTotals();
+            const name = sanitizeText(document.getElementById('customer-name').value);
+            const note = sanitizeText(document.getElementById('customer-note').value);
+
+            let text = 'Halo ' + CONFIG.warungName + ', saya ingin pesan:\n';
+            if (name) text += 'Nama: ' + name + '\n';
+            text += '--------------------\n';
+            items.forEach(item => {
+                text += item.qty + 'x ' + item.name + ' (' + formatRupiah(item.price * item.qty) + ')\n';
+            });
+            text += '--------------------\n';
+            text += 'Total: ' + formatRupiah(totalPrice) + '\n';
+            if (note) text += 'Catatan: ' + note + '\n';
+            return text;
+        }
+
+        function openModal() {
+            renderModalItems();
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openStaffModal() {
+            document.getElementById('staff-login-error').classList.add('hidden');
+            document.getElementById('staff-upload-error').classList.add('hidden');
+            document.getElementById('staff-pin-input').value = '';
+            const modal = document.getElementById('staff-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeStaffModal() {
+            const modal = document.getElementById('staff-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function syncStaffView() {
+            const loginView = document.getElementById('staff-login-view');
+            const uploadView = document.getElementById('staff-upload-view');
+            if (staffAuthenticated) {
+                loginView.classList.add('hidden');
+                uploadView.classList.remove('hidden');
+            } else {
+                loginView.classList.remove('hidden');
+                uploadView.classList.add('hidden');
+            }
+        }
+
+        function init() {
+            document.title = CONFIG.warungName;
+            document.getElementById('header-warung-name').textContent = CONFIG.warungName;
+            document.getElementById('header-subtitle').textContent = CONFIG.subtitle;
+            document.getElementById('header-hours-badge').textContent = CONFIG.operatingHours;
+            document.getElementById('video-watermark-text').textContent = CONFIG.warungName;
+            document.getElementById('footer-warung-name').textContent = CONFIG.warungName;
+            document.getElementById('footer-hours').textContent = CONFIG.operatingHours;
+            document.getElementById('footer-copy-name').textContent = CONFIG.warungName;
+            document.getElementById('footer-address').textContent = CONFIG.address;
+            document.getElementById('footer-year').textContent = String(new Date().getFullYear());
+            document.getElementById('btn-order-gofood').href = safeUrl(CONFIG.gofoodUrl);
+
+            initVideoSlot();
+            renderAccordions();
+            syncCartTotalsUI();
+            syncStaffView();
+        }
+
+        document.getElementById('header-cart-btn').addEventListener('click', openModal);
+        document.getElementById('bar-checkout-btn').addEventListener('click', openModal);
+        document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+        document.getElementById('checkout-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'checkout-modal') closeModal();
+        });
+
+        document.getElementById('btn-order-wa').addEventListener('click', () => {
+            if (getCartTotals().totalQty === 0) {
+                showToast('Silakan pilih menu terlebih dahulu.');
+                return;
+            }
+            const cleanWa = String(CONFIG.whatsappNumber).replace(/[^\d]/g, '');
+            if (!cleanWa) {
+                showToast('Nomor WhatsApp belum diatur di CONFIG.');
+                return;
+            }
+            const waUrl = 'https://wa.me/' + cleanWa + '?text=' + encodeURIComponent(buildSummaryText());
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        });
+
+        document.getElementById('btn-copy-summary').addEventListener('click', () => {
+            if (getCartTotals().totalQty === 0) {
+                showToast('Belum ada pesanan untuk disalin.');
+                return;
+            }
+            const textarea = document.createElement('textarea');
+            textarea.value = buildSummaryText();
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.focus();
+            textarea.select();
+            try {
+                const ok = document.execCommand('copy');
+                showToast(ok ? 'Ringkasan pesanan berhasil disalin!' : 'Gagal menyalin pesanan.');
+            } catch (err) {
+                showToast('Browser tidak mendukung salin otomatis.');
+            }
+            document.body.removeChild(textarea);
+        });
+
+        document.getElementById('open-staff-modal-btn').addEventListener('click', openStaffModal);
+        document.getElementById('staff-modal-close-btn').addEventListener('click', closeStaffModal);
+        document.getElementById('staff-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'staff-modal') closeStaffModal();
+        });
+
+        document.getElementById('staff-login-btn').addEventListener('click', () => {
+            const pinInput = document.getElementById('staff-pin-input').value.trim();
+            const errEl = document.getElementById('staff-login-error');
+            if (pinInput === CONFIG.staffPin) {
+                staffAuthenticated = true;
+                errEl.classList.add('hidden');
+                syncStaffView();
+            } else {
+                errEl.textContent = 'PIN salah. Silakan coba lagi.';
+                errEl.classList.remove('hidden');
+            }
+        });
+
+        document.getElementById('staff-logout-btn').addEventListener('click', () => {
+            staffAuthenticated = false;
+            syncStaffView();
+        });
+
+        document.getElementById('staff-save-video-btn').addEventListener('click', async () => {
+            const fileInput = document.getElementById('staff-video-file');
+            const uploaderName = document.getElementById('staff-uploader-name').value;
+            const errEl = document.getElementById('staff-upload-error');
+            errEl.classList.add('hidden');
+
+            const file = fileInput.files && fileInput.files[0];
+            if (!file) {
+                errEl.textContent = 'Pilih file video (.mp4 / .webm) terlebih dahulu.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            if (!['video/mp4', 'video/webm'].includes(file.type)) {
+                errEl.textContent = 'Format file tidak didukung. Gunakan .mp4 atau .webm.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            if (file.size > CONFIG.maxVideoSizeMB * 1024 * 1024) {
+                errEl.textContent = 'Ukuran video maksimal ' + CONFIG.maxVideoSizeMB + 'MB.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            if (CONFIG.serverUploadUrl && safeUrl(CONFIG.serverUploadUrl) !== '#') {
+                try {
+                    const formData = new FormData();
+                    formData.append('video', file);
+                    formData.append('uploader', sanitizeText(uploaderName) || 'Karyawan');
+                    formData.append('pin', document.getElementById('staff-pin-input').value.trim());
+
+                    const res = await fetch(CONFIG.serverUploadUrl, {
+                        method: 'POST',
+                        body: formData
+                    });
+                    if (!res.ok) throw new Error('Upload gagal');
+                    const data = await res.json();
+                    if (data.videoUrl) {
+                        applyVideoSource(data.videoUrl + '?t=' + Date.now(), 'Update: ' + (sanitizeText(uploaderName) || 'Karyawan'));
+                    }
+                    fileInput.value = '';
+                    closeStaffModal();
+                    showToast('Video berhasil diunggah ke server!');
+                    return;
+                } catch (err) {
+                    errEl.textContent = 'Gagal mengunggah ke server. Cek koneksi atau PIN.';
+                    errEl.classList.remove('hidden');
+                    return;
+                }
+            }
+
+            try {
+                await saveUploadedVideoLocal(file, uploaderName);
+                if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
+                currentObjectUrl = URL.createObjectURL(file);
+                applyVideoSource(currentObjectUrl, 'Update: ' + (sanitizeText(uploaderName) || 'Karyawan'));
+                fileInput.value = '';
+                closeStaffModal();
+                showToast('Video berhasil diperbarui (lokal)!');
+            } catch (err) {
+                errEl.textContent = 'Gagal menyimpan video di browser ini.';
+                errEl.classList.remove('hidden');
+            }
+        });
+
+        document.getElementById('staff-reset-video-btn').addEventListener('click', async () => {
+            try {
+                await clearUploadedVideoLocal();
+                if (currentObjectUrl) {
+                    URL.revokeObjectURL(currentObjectUrl);
+                    currentObjectUrl = null;
+                }
+                applyVideoSource(CONFIG.promoVideoUrl || '', '');
+                closeStaffModal();
+                showToast('Video dihapus, kembali ke foto poster.');
+            } catch (err) {
+                showToast('Gagal menghapus video.');
+            }
+        });
+
+        init();
+    </script>
+</body>
+</html>
